@@ -566,11 +566,12 @@ The assignment explicitly asks the student to examine the outputs from the two L
 
 ## Prompt Used for ER Design
 
-![ER Diagram Prompt](screenshots/prompt.png)
+![ER Diagram Prompt](screenshots/Prompt_Screenshot.png)
 
 ## LLM Output
 
-![LLM Output](screenshots/llm-output.png)
+![LLM Output](screenshots/LLM_Output_Screenshot_Part-1.png)
+![LLM Output](screenshots/LLM_Output_Screenshot_Part-2.png)
 
 ## Final ER Diagram
 
