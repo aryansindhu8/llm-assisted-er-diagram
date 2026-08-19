@@ -1,0 +1,138 @@
+erDiagram
+    PROFESSOR {
+        string PROF_NUM PK
+        string DEPT_CODE FK
+        string PROF_SPECIALTY
+        string PROF_RANK
+        string PROF_LNAME
+        string PROF_FNAME
+        string PROF_INITIAL
+        string PROF_EMAIL
+    }
+    SCHOOL {
+        string SCHOOL_CODE PK
+        string SCHOOL_NAME
+        string PROF_NUM FK
+    }
+    DEPARTMENT {
+        string DEPT_CODE PK
+        string DEPT_NAME
+        string SCHOOL_CODE FK
+        string PROF_NUM FK
+    }
+    STUDENT {
+        string STU_NUM PK
+        string DEPT_CODE FK
+        string STU_LNAME
+        string STU_FNAME
+        string STU_INITIAL
+        string STU_EMAIL
+        string PROF_NUM FK
+    }
+    CLASS {
+        string CLASS_CODE PK
+        string CLASS_SECTION
+        string CLASS_TIME
+        string CRS_CODE FK
+        string PROF_NUM FK
+        string ROOM_CODE FK
+    }
+    COURSE {
+        string CRS_CODE PK
+        string DEPT_CODE FK
+        string CRS_TITLE
+        string CRS_DESCRIPTION
+        int CRS_CREDIT
+    }
+    ROOM {
+        string ROOM_CODE PK
+        string ROOM_TYPE
+        string BLDG_CODE FK
+    }
+    BUILDING {
+        string BLDG_CODE PK
+        string BLDG_NAME
+        string BLDG_LOCATION
+    }
+    ENROLL {
+        string CLASS_CODE PK, FK
+        string STU_NUM PK, FK
+        date ENROLL_DATE
+        string ENROLL_GRADE
+    }
+    LIBRARY {
+        string LIBRARY_ID PK
+        string BLDG_CODE FK
+        int NO_OF_FLOORS
+        int NO_OF_COLLAB_ROOMS
+        int NO_OF_BOOKS
+        int NO_OF_ROOMS
+        int NO_OF_PRINTERS
+        string OPERATIONAL_DAYS
+    }
+    LIBRARY_SCHEDULE {
+        string SCHEDULE_ID PK
+        string LIBRARY_ID FK
+        time OPENING_HOURS
+        time CLOSING_HOURS
+        string DAY_OF_WEEK
+    }
+    COLLAB_ROOM {
+        string COLLAB_ROOM_ID PK
+        string LIBRARY_ID FK
+        int FLOOR_NO
+        string COLLAB_ROOM_NO
+        string STATUS
+        int CAPACITY
+        boolean HAS_ZOOM_SCREEN
+    }
+    BOOK {
+        string BOOK_ID PK
+        string LIBRARY_ID FK
+        int FLOOR_NO
+        string SHELF_NO
+        string SHELF_ROW
+        int PAGES
+        string BOOK_TITLE
+        string GENRE
+        string AUTHOR
+        string ISBN
+        int AVAILABLE_COPIES
+    }
+    CAFETERIA {
+        string CAFETERIA_ID PK
+        string CAFETERIA_NAME
+        string CAFETERIA_LOCATION
+        int NO_OF_SEATS
+        string CAFETERIA_MANAGER
+        int NO_OF_EMPLOYEES
+        string BLDG_CODE FK
+    }
+    CAFETERIA_EMPLOYEE {
+        string EMP_ID PK
+        string CAFETERIA_ID FK
+        string EMP_NAME
+        string EMP_EMAIL
+        string WORKER_TYPE
+        int NO_OF_HOURS_ALLOWED
+        decimal SALARY
+    }
+    PROFESSOR ||--o| SCHOOL : "is dean of"
+    PROFESSOR ||--o| DEPARTMENT : "chairs"
+    PROFESSOR ||--o{ CLASS : "teaches"
+    PROFESSOR ||--o{ STUDENT : "advises"
+    SCHOOL ||--|{ DEPARTMENT : "operates"
+    DEPARTMENT ||--o{ COURSE : "offers"
+    DEPARTMENT |o--o{ STUDENT : "has"
+    DEPARTMENT ||--|{ PROFESSOR : "employs"
+    STUDENT ||--o{ ENROLL : "is written in"
+    CLASS ||--o{ ENROLL : "is found in"
+    ROOM ||--o{ CLASS : "is used for"
+    COURSE ||--o{ CLASS : "generates"
+    BUILDING ||--o{ ROOM : "contains"
+    BUILDING ||--|| LIBRARY : "contains"
+    BUILDING ||--o{ CAFETERIA : "contains"
+    LIBRARY ||--o{ LIBRARY_SCHEDULE : "has"
+    LIBRARY ||--o{ COLLAB_ROOM : "has"
+    LIBRARY ||--o{ BOOK : "has"
+    CAFETERIA ||--o{ CAFETERIA_EMPLOYEE : "employs"

@@ -1,0 +1,62 @@
+Create a complete ER diagram in Mermaid  erDiagram format for a Small College  database system. Include exactly 15 entities with all their attributes and 
+relationships with correct cardinalities that I will describe right here. 
+
+The 15 Entities are the following with the keys described:
+
+1. PROFESSOR Entity containing attributes: PROF_NUM (Primary Key), DEPT_CODE (Foreign Key), PROF_SPECIALTY, PROF_RANK, PROF_LNAME, PROF_FNAME, PROF_INITIAL, PROF_EMAIL
+
+2. SCHOOL Entity containing attributes: SCHOOL_CODE (Primary Key), SCHOOL_NAME, PROF_NUM (Foreign Key)
+
+3. DEPARTMENT Entity containing attributes: DEPT_CODE (Primary Key), DEPT_NAME, SCHOOL_CODE (Foreign Key 1), PROF_NUM (Foreign Key 2)
+
+4. STUDENT Entity containing attributes: STU_NUM (Primary Key), DEPT_CODE (Foreign Key 1), STU_LNAME, STU_FNAME, STU_INITIAL, STU_EMAIL, PROF_NUM (Foreign Key 2)
+
+5. CLASS Entity containing attributes: CLASS_CODE (Primary Key), CLASS_SECTION, CLASS_TIME, CRS_CODE (Foreign Key 1), 
+PROF_NUM (Foreign Key 2), ROOM_CODE (Foreign Key 3)
+
+6. COURSE Entity containing attributes: CRS_CODE (Primary Key), DEPT_CODE (Foreign Key), CRS_TITLE, CRS_DESCRIPTION, CRS_CREDIT
+
+7. ROOM Entity containing attributes: ROOM_CODE (Primary Key), ROOM_TYPE, BLDG_CODE (Foreign Key)
+
+8. BUILDING Entity containing attributes: BLDG_CODE (Primary Key), BLDG_NAME, BLDG_LOCATION
+
+9. ENROLL Entity containing attributes: [CLASS_CODE (Foreign Key 2), STU_NUM (Foreign Key 1)] (Primary Key), ENROLL_DATE, ENROLL_GRADE
+
+10. LIBRARY Entity containing attributes: LIBRARY_ID (Primary Key), BLDG_CODE (Foreign Key), NO_OF_FLOORS, NO_OF_COLLAB_ROOMS, NO_OF_BOOKS, NO_OF_ROOMS, NO_OF_PRINTERS, OPERATIONAL_DAYS
+
+11. LIBRARY_SCHEDULE Entity containing attributes: SCHEDULE_ID (Primary Key), LIBRARY_ID (Foreign Key), OPENING_HOURS, CLOSING_HOURS, DAY_OF_WEEK
+
+12. COLLAB_ROOM Entity containing attributes: COLLAB_ROOM_ID (Primary Key), LIBRARY_ID (Foreign Key), FLOOR_NO, COLLAB_ROOM_NO, STATUS, CAPACITY, HAS_ZOOM_SCREEN
+
+13. BOOK Entity containing attributes: BOOK_ID (Primary Key), LIBRARY_ID (Foreign Key), FLOOR_NO, SHELF_NO, SHELF_ROW, PAGES, BOOK_TITLE, GENRE, AUTHOR, ISBN, AVAILABLE_COPIES
+
+14. CAFETERIA Entity containing attributes: CAFETERIA_ID (Primary Key), CAFETERIA_NAME, CAFETERIA_LOCATION, NO_OF_SEATS, CAFETERIA_MANAGER, NO_OF_EMPLOYEES, BLDG_CODE (Foreign Key)
+
+15. CAFETERIA_EMPLOYEE Entity containing attributes: EMP_ID (Primary Key), CAFETERIA_ID (Foreign Key), EMP_NAME, EMP_EMAIL, WORKER_TYPE, NO_OF_HOURS_ALLOWED, SALARY
+
+Relationships between these 15 Entities:
+- PROFESSOR is dean of SCHOOL (one to one and cardinality is (0,1) that means a professor can or cannot be a dean and can be at maximum dean of 1 school)
+- PROFESSOR chairs DEPARTMENT (one to one and cardinality is (0,1) that means a professor can or cannot be a chair and can be at maximum chair of 1 department)
+- PROFESSOR teaches CLASS (one to many and cardinality is (0,m) that means a professor can teach zero or many classes)
+- PROFESSOR advises STUDENT (one to many and cardinality is (0,m) that means a professor can advise zero or many students)
+- SCHOOL operates DEPARTMENT (one to many)
+- DEPARTMENT offers COURSE (one to many and cardinality is (0,m) that means department can offer zero or many courses)
+- DEPARTMENT has STUDENT (one to many and cardinality is (0,m) and opposite cardinality is (0,1) that means department can have zero or many students and students can have zero or at max one department)
+- DEPARTMENT employs PROFESSOR (one to many)
+- STUDENT is written in ENROLL (one to many and cardinality is (0,m) that means a student can be written in zero or many enroll's)
+- CLASS is found in ENROLL (one to many and cardinality is (0,m) that means a class can be found in zero or many enroll's)
+- ROOM is used for CLASS (one to many and cardinality is (0,m) that means a room can be used for zero or many classes)
+- COURSE generates CLASS (one to many and cardinality is (0,m) that means a course can generate zero or many classes)
+- BUILDING contains ROOM (one to many and cardinality is (0,m) that means a building can contain zero or many rooms)
+- BUILDING contains LIBRARY (one to one)
+- BUILDING contains CAFETERIA (one to many)
+- LIBRARY has LIBRARY_SCHEDULE (one to many)
+- LIBRARY has COLLAB_ROOM (one to many)
+- LIBRARY has BOOK (one to many)
+- CAFETERIA employs CAFETERIA_EMPLOYEE (one to many)
+
+Output ONLY valid Mermaid erDiagram syntax according to all the entities and relationships I have described to you. No explanation, no markdown 
+backticks, no extra text. Start directly with the word erDiagram.
+
+I want the whole output in mermaid format because I have to put that in https://www.mermaidflow.app/ to convert it into diagram and it will give me error if the mermaid format is not correct. So give me 100% valid syntax.
+
